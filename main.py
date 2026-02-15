@@ -67,7 +67,7 @@ class ChannelSource:
     def _load_metadata(self):
         try:
             info = sf.info(self.file_path)
-            self.name = os.path.basename(self.file_path)
+            self.name = os.path.basename(self.file_path) # type: ignore
             self.sr = info.samplerate
             self.duration = info.duration
             self.total_samples = info.frames
@@ -143,7 +143,7 @@ class MergeWorker(QThread):
                 
                 # Copy to output array (truncate if source is longer than max calculated, usually precision error)
                 copy_len = min(len(mono_data), target_length)
-                output_data[:copy_len, i] = mono_data[:copy_len]
+                output_data[:copy_len, i] = mono_data[:copy_len] # type: ignore
                 
                 # Update progress
                 progress_val = int(((i + 1) / num_channels) * 80)
@@ -383,7 +383,7 @@ class MainWindow(QMainWindow):
         """Updates the CH X label when rows are reordered."""
         for i in range(self.channel_list.count()):
             item = self.channel_list.item(i)
-            widget: ChannelWidget = self.channel_list.itemWidget(item)
+            widget: ChannelWidget = self.channel_list.itemWidget(item) # type: ignore
             if widget:
                 widget.lbl_idx.setText(f"CH {i+1}")
         
